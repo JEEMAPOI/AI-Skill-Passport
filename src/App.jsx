@@ -1,756 +1,555 @@
  
-import { useState, useEffect } from 'react'
-import './App.css'
+import { useEffect, useState } from "react";
+import "./App.css";
 
-const assessmentQuestions = [
+const initialProfile = {
+  fullName: "Abdirahman Yahye Iman",
+  country: "Kenya",
+  location: "Garissa",
+  headline: "Aspiring Software Developer",
+  experience: "0",
+  bio: "I am an aspiring software developer currently learning programming, web development, Python, and database management. I am building practical projects to develop my technical skills and gain experience."
+};
+
+const initialSkills = [
+  { name: "Python", level: "Beginner" },
+  { name: "HTML", level: "Beginner" }
+];
+
+const initialQualifications = [
   {
-    id: 1,
-    skill: 'Python',
-    question: 'Which keyword is used to define a function in Python?',
-    options: ['function', 'def', 'create', 'return'],
-    answer: 'def'
-  },
-  {
-    id: 2,
-    skill: 'Python',
-    question: 'Which data type stores True or False?',
-    options: ['String', 'Integer', 'Boolean', 'List'],
-    answer: 'Boolean'
-  },
-  {
-    id: 3,
-    skill: 'HTML',
-    question: 'Which HTML tag creates a paragraph?',
-    options: ['<h1>', '<p>', '<div>', '<img>'],
-    answer: '<p>'
-  },
-  {
-    id: 4,
-    skill: 'HTML',
-    question: 'Which attribute specifies an image location?',
-    options: ['href', 'src', 'class', 'alt'],
-    answer: 'src'
-  },
-  {
-    id: 5,
-    skill: 'JavaScript',
-    question: 'Which keyword declares a variable that can be reassigned?',
-    options: ['const', 'let', 'static', 'fixed'],
-    answer: 'let'
-  },
-  {
-    id: 6,
-    skill: 'JavaScript',
-    question: 'Which symbol is used for strict equality?',
-    options: ['=', '==', '===', '!='],
-    answer: '==='
+    name: "High School Certificate",
+    institution: "secondary school",
+    year: "2018"
   }
-]
+];
 
-const defaultProfile = {
-  fullName: 'Abdirahman Yahye Iman',
-  country: 'Kenya',
-  location: 'Garissa',
-  headline: 'Aspiring Software Developer',
-  experience: '',
-  bio: ''
-}
-
-function loadData(key, fallback) {
-  try {
-    return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback))
-  } catch {
-    return fallback
+const initialProjects = [
+  {
+    name: "SpendWise",
+    description:
+      "A money management application that helps users track their budget, expenses, and remaining balance.",
+    link: "https://github.com/JEEMAPOI/SpendWise"
   }
+];
+
+const initialCredentials = [
+  {
+    id: 1795779779430,
+    name: "Secondary School Certificate",
+    country: "KENYA",
+    institution: "Hagadera Secondary school",
+    level: "High School",
+    year: "2018",
+    documents: ["Certificate", "Academic transcript"]
+  }
+];
+
+const initialAssessment = {
+  score: 5,
+  total: 6,
+  percentage: 83,
+  level: "Advanced",
+  date: "11/26/2026"
+};
+
+const pathways = {
+  "Data Analyst": {
+    skills: ["Python", "Excel", "SQL", "Power BI", "Statistics"],
+    recommendations: [
+      "Learn spreadsheet skills using Microsoft Excel.",
+      "Practise SQL queries and database management.",
+      "Learn data visualisation using Power BI.",
+      "Build data analysis projects and publish them on GitHub."
+    ]
+  },
+  "Software Developer": {
+    skills: ["Python", "JavaScript", "Git", "Problem Solving"],
+    recommendations: [
+      "Practise Python programming.",
+      "Learn JavaScript and software development fundamentals.",
+      "Use Git and GitHub to manage projects.",
+      "Build and publish practical software projects."
+    ]
+  },
+  "Web Developer": {
+    skills: ["HTML", "CSS", "JavaScript", "Git"],
+    recommendations: [
+      "Practise HTML page structure.",
+      "Learn CSS styling and responsive design.",
+      "Learn JavaScript for interactive websites.",
+      "Build and publish websites."
+    ]
+  }
+};
+
+const questions = [
+  {
+    category: "Python",
+    question: "Which keyword defines a function in Python?",
+    options: ["function", "def", "fun", "create"],
+    answer: "def"
+  },
+  {
+    category: "Python",
+    question: "Which Python data type stores multiple values in order?",
+    options: ["int", "bool", "list", "float"],
+    answer: "list"
+  },
+  {
+    category: "HTML",
+    question: "Which HTML tag creates a paragraph?",
+    options: ["<h1>", "<p>", "<div>", "<br>"],
+    answer: "<p>"
+  },
+  {
+    category: "HTML",
+    question: "Which HTML attribute provides a link destination?",
+    options: ["src", "href", "alt", "class"],
+    answer: "href"
+  },
+  {
+    category: "JavaScript",
+    question: "Which keyword declares a variable in JavaScript?",
+    options: ["let", "print", "echo", "define"],
+    answer: "let"
+  },
+  {
+    category: "JavaScript",
+    question: "Which method displays a message in the console?",
+    options: ["show()", "console.log()", "display()", "message()"],
+    answer: "console.log()"
+  }
+];
+
+function useSavedData(key, initialValue) {
+  const [value, setValue] = useState(() => {
+    try {
+      const saved = localStorage.getItem(key);
+      return saved !== null ? JSON.parse(saved) : initialValue;
+    } catch {
+      return initialValue;
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(key, JSON.stringify(value));
+  }, [key, value]);
+
+  return [value, setValue];
 }
 
 function App() {
-  // Professional Profile
-  const [profile, setProfile] = useState(defaultProfile)
-  const [saved, setSaved] = useState(false)
+  const [profile, setProfile] = useSavedData("candidateProfile", initialProfile);
+  const [skills, setSkills] = useSavedData("candidateSkills", initialSkills);
+  const [qualifications, setQualifications] = useSavedData("candidateQualifications", initialQualifications);
+  const [projects, setProjects] = useSavedData("candidateProjects", initialProjects);
+  const [assessmentResult, setAssessmentResult] = useSavedData("assessmentResult", initialAssessment);
+  const [credentials, setCredentials] = useSavedData("candidateCredentialMappings", initialCredentials);
+  const [careerGoal, setCareerGoal] = useSavedData("candidateCareerGoal", "Data Analyst");
 
-  // Skills
-  const [skills, setSkills] = useState([])
-  const [skillName, setSkillName] = useState('')
-  const [skillLevel, setSkillLevel] = useState('Beginner')
+  const [skillName, setSkillName] = useState("");
+  const [skillLevel, setSkillLevel] = useState("Beginner");
+  const [qualification, setQualification] = useState({ name: "", institution: "", year: "" });
+  const [project, setProject] = useState({ name: "", description: "", link: "" });
+  const [credential, setCredential] = useState({
+    name: "",
+    country: "KENYA",
+    institution: "",
+    level: "High School",
+    year: "",
+    documents: []
+  });
 
-  // Qualifications
-  const [qualifications, setQualifications] = useState([])
-  const [qualificationName, setQualificationName] = useState('')
-  const [institution, setInstitution] = useState('')
-  const [yearCompleted, setYearCompleted] = useState('')
+  const [answers, setAnswers] = useState({});
+  const [githubUsername, setGithubUsername] = useState("JEEMAPOI");
+  const [githubData, setGithubData] = useState(null);
+  const [githubRepos, setGithubRepos] = useState([]);
+  const [githubError, setGithubError] = useState("");
+  const [loadingGithub, setLoadingGithub] = useState(false);
+  const [passportLink, setPassportLink] = useState("");
+  const [notice, setNotice] = useState("");
 
-  // Projects
-  const [projects, setProjects] = useState([])
-  const [projectName, setProjectName] = useState('')
-  const [projectDescription, setProjectDescription] = useState('')
-  const [projectLink, setProjectLink] = useState('')
-
-  // GitHub
-  const [githubUsername, setGithubUsername] = useState('JEEMAPOI')
-  const [githubData, setGithubData] = useState(null)
-  const [githubLoading, setGithubLoading] = useState(false)
-  const [githubError, setGithubError] = useState('')
-
-  // Assessment
-  const [selectedAnswers, setSelectedAnswers] = useState({})
-  const [assessmentResult, setAssessmentResult] = useState(null)
-
-  // Digital Passport
-  const [passportLink, setPassportLink] = useState('')
-  const [sharedPassport] = useState(() => {
-    try {
-      const params = new URLSearchParams(window.location.hash.slice(1))
-      const data = params.get('passport')
-      return data ? JSON.parse(data) : null
-    } catch {
-      return null
-    }
-  })
-
-  // Load and correct saved information
+  // Restore records from an old Digital Passport URL.
   useEffect(() => {
-    const savedProfile = loadData('candidateProfile', {})
-    const correctedProfile = {
-      ...defaultProfile,
-      ...savedProfile,
-      country: 'Kenya',
-      location: 'Garissa',
-      fullName: 'Abdirahman Yahye Iman',
-      headline: 'Aspiring Software Developer'
-    }
+    const hash = window.location.hash;
 
-    setProfile(correctedProfile)
-    localStorage.setItem('candidateProfile', JSON.stringify(correctedProfile))
-
-    const savedSkills = loadData('candidateSkills', [])
-    const correctedSkills = savedSkills.map(skill => ({
-      ...skill,
-      name:
-        skill.name.toLowerCase() === 'python' ? 'Python' :
-        skill.name.toLowerCase() === 'html' ? 'HTML' :
-        skill.name
-    }))
-
-    setSkills(correctedSkills)
-    localStorage.setItem('candidateSkills', JSON.stringify(correctedSkills))
-
-    const savedQualifications = loadData('candidateQualifications', [])
-    const correctedQualifications = savedQualifications.map(item => ({
-      ...item,
-      name: item.name.toLowerCase().includes('hight school')
-        ? 'High School Certificate'
-        : item.name
-    }))
-
-    setQualifications(correctedQualifications)
-    localStorage.setItem(
-      'candidateQualifications',
-      JSON.stringify(correctedQualifications)
-    )
-
-    const savedProjects = loadData('candidateProjects', [])
-    const correctedProjects = savedProjects.map(project => ({
-      ...project,
-      link: project.link?.replace(/\.git$/, '') || ''
-    }))
-
-    setProjects(correctedProjects)
-    localStorage.setItem('candidateProjects', JSON.stringify(correctedProjects))
-
-    setAssessmentResult(loadData('assessmentResult', null))
-  }, [])
-
-  // Save profile
-  function handleSubmit(event) {
-    event.preventDefault()
-    localStorage.setItem('candidateProfile', JSON.stringify(profile))
-    setSaved(true)
-    alert('Your profile has been saved!')
-  }
-
-  function handleProfileChange(event) {
-    const { name, value } = event.target
-    setProfile(previous => ({ ...previous, [name]: value }))
-    setSaved(false)
-  }
-
-  // Add skill
-  function addSkill(event) {
-    event.preventDefault()
-
-    if (!skillName.trim()) {
-      alert('Please enter a skill name.')
-      return
-    }
-
-    const updated = [
-      ...skills,
-      { name: skillName.trim(), level: skillLevel }
-    ]
-
-    setSkills(updated)
-    localStorage.setItem('candidateSkills', JSON.stringify(updated))
-    setSkillName('')
-    setSkillLevel('Beginner')
-  }
-
-  function editSkill(index) {
-    const skill = skills[index]
-    const name = prompt('Enter the skill name:', skill.name)
-    if (name === null || !name.trim()) return
-
-    const level = prompt(
-      'Enter the level: Beginner, Intermediate or Advanced',
-      skill.level
-    )
-    if (level === null) return
-
-    const validLevel = ['Beginner', 'Intermediate', 'Advanced']
-    if (!validLevel.includes(level)) {
-      alert('Please enter Beginner, Intermediate or Advanced.')
-      return
-    }
-
-    const updated = skills.map((item, i) =>
-      i === index ? { name: name.trim(), level } : item
-    )
-
-    setSkills(updated)
-    localStorage.setItem('candidateSkills', JSON.stringify(updated))
-  }
-
-  function deleteSkill(index) {
-    if (!window.confirm('Delete this skill?')) return
-    const updated = skills.filter((_, i) => i !== index)
-    setSkills(updated)
-    localStorage.setItem('candidateSkills', JSON.stringify(updated))
-  }
-
-  // Add qualification
-  function addQualification(event) {
-    event.preventDefault()
-
-    if (!qualificationName.trim()) {
-      alert('Please enter a qualification name.')
-      return
-    }
-
-    const updated = [
-      ...qualifications,
-      {
-        name: qualificationName.trim(),
-        institution: institution.trim(),
-        year: yearCompleted
-      }
-    ]
-
-    setQualifications(updated)
-    localStorage.setItem('candidateQualifications', JSON.stringify(updated))
-    setQualificationName('')
-    setInstitution('')
-    setYearCompleted('')
-  }
-
-  function editQualification(index) {
-    const item = qualifications[index]
-    const name = prompt('Qualification name:', item.name)
-    if (name === null || !name.trim()) return
-
-    const school = prompt('Institution:', item.institution)
-    if (school === null) return
-
-    const year = prompt('Year completed:', item.year)
-    if (year === null) return
-
-    const updated = qualifications.map((q, i) =>
-      i === index
-        ? { name: name.trim(), institution: school.trim(), year }
-        : q
-    )
-
-    setQualifications(updated)
-    localStorage.setItem('candidateQualifications', JSON.stringify(updated))
-  }
-
-  function deleteQualification(index) {
-    if (!window.confirm('Delete this qualification?')) return
-    const updated = qualifications.filter((_, i) => i !== index)
-    setQualifications(updated)
-    localStorage.setItem('candidateQualifications', JSON.stringify(updated))
-  }
-
-  // Add project
-  function addProject(event) {
-    event.preventDefault()
-
-    if (!projectName.trim()) {
-      alert('Please enter a project name.')
-      return
-    }
-
-    const updated = [
-      ...projects,
-      {
-        name: projectName.trim(),
-        description: projectDescription.trim(),
-        link: projectLink.trim().replace(/\.git$/, '')
-      }
-    ]
-
-    setProjects(updated)
-    localStorage.setItem('candidateProjects', JSON.stringify(updated))
-    setProjectName('')
-    setProjectDescription('')
-    setProjectLink('')
-  }
-
-  function editProject(index) {
-    const project = projects[index]
-    const name = prompt('Project name:', project.name)
-    if (name === null || !name.trim()) return
-
-    const description = prompt('Project description:', project.description)
-    if (description === null) return
-
-    const link = prompt('Project link:', project.link)
-    if (link === null) return
-
-    const updated = projects.map((p, i) =>
-      i === index
-        ? {
-            name: name.trim(),
-            description: description.trim(),
-            link: link.trim().replace(/\.git$/, '')
-          }
-        : p
-    )
-
-    setProjects(updated)
-    localStorage.setItem('candidateProjects', JSON.stringify(updated))
-  }
-
-  function deleteProject(index) {
-    if (!window.confirm('Delete this project?')) return
-    const updated = projects.filter((_, i) => i !== index)
-    setProjects(updated)
-    localStorage.setItem('candidateProjects', JSON.stringify(updated))
-  }
-
-  // GitHub Analysis
-  async function analyzeGitHub() {
-    if (!githubUsername.trim()) {
-      setGithubError('Please enter a GitHub username.')
-      return
-    }
-
-    setGithubLoading(true)
-    setGithubError('')
-    setGithubData(null)
+    if (!hash.startsWith("#passport=")) return;
 
     try {
-      const username = encodeURIComponent(githubUsername.trim())
+      const data = JSON.parse(
+        decodeURIComponent(hash.slice("#passport=".length))
+      );
 
-      const userResponse = await fetch(
-        `https://api.github.com/users/${username}`
-      )
+      if (data.profile) setProfile(data.profile);
+      if (Array.isArray(data.skills)) setSkills(data.skills);
+      if (Array.isArray(data.qualifications)) setQualifications(data.qualifications);
+      if (Array.isArray(data.projects)) setProjects(data.projects);
+      if (data.assessmentResult) setAssessmentResult(data.assessmentResult);
+      if (Array.isArray(data.credentialMappings)) setCredentials(data.credentialMappings);
+      if (data.careerGoal) setCareerGoal(data.careerGoal);
 
-      if (!userResponse.ok) {
-        throw new Error('GitHub user not found. Check the username.')
-      }
-
-      const user = await userResponse.json()
-
-      const reposResponse = await fetch(
-        `https://api.github.com/users/${username}/repos?per_page=100&sort=updated`
-      )
-
-      if (!reposResponse.ok) {
-        throw new Error('Could not retrieve GitHub repositories.')
-      }
-
-      const repositories = await reposResponse.json()
-      const languageCounts = {}
-
-      repositories.forEach(repo => {
-        if (repo.language) {
-          languageCounts[repo.language] =
-            (languageCounts[repo.language] || 0) + 1
-        }
-      })
-
-      setGithubData({
-        name: user.name || user.login,
-        username: user.login,
-        publicRepos: user.public_repos,
-        avatar: user.avatar_url,
-        profileUrl: user.html_url,
-        languages: languageCounts,
-        repositories
-      })
+      window.history.replaceState({}, "", window.location.pathname);
+      setNotice("Your previous Digital Passport records have been restored.");
     } catch (error) {
-      setGithubError(error.message)
-    } finally {
-      setGithubLoading(false)
+      console.error("Passport restoration failed:", error);
+      setNotice("Could not restore the passport data.");
     }
+  }, []);
+
+  const selectedPathway = pathways[careerGoal] || pathways["Data Analyst"];
+
+  const matchedSkills = selectedPathway.skills.filter(required =>
+    skills.some(skill => skill.name.toLowerCase() === required.toLowerCase())
+  );
+
+  const missingSkills = selectedPathway.skills.filter(required =>
+    !skills.some(skill => skill.name.toLowerCase() === required.toLowerCase())
+  );
+
+  const skillPercentage = Math.round(
+    (matchedSkills.length / selectedPathway.skills.length) * 100
+  );
+
+  function saveProfile(event) {
+    event.preventDefault();
+    setNotice("Professional profile saved successfully.");
   }
 
-  // Skills Assessment
+  function addSkill(event) {
+    event.preventDefault();
+    if (!skillName.trim()) return;
+
+    setSkills([...skills, { name: skillName.trim(), level: skillLevel }]);
+    setSkillName("");
+    setNotice("Skill added.");
+  }
+
+  function addQualification(event) {
+    event.preventDefault();
+    if (!qualification.name.trim()) return;
+
+    setQualifications([...qualifications, qualification]);
+    setQualification({ name: "", institution: "", year: "" });
+    setNotice("Qualification added.");
+  }
+
+  function addProject(event) {
+    event.preventDefault();
+    if (!project.name.trim()) return;
+
+    setProjects([...projects, project]);
+    setProject({ name: "", description: "", link: "" });
+    setNotice("Project added.");
+  }
+
+  function addCredential(event) {
+    event.preventDefault();
+    if (!credential.name.trim()) return;
+
+    setCredentials([
+      ...credentials,
+      { ...credential, id: Date.now() }
+    ]);
+
+    setCredential({
+      name: "",
+      country: "KENYA",
+      institution: "",
+      level: "High School",
+      year: "",
+      documents: []
+    });
+
+    setNotice("Credential record saved. It is not officially verified.");
+  }
+
+  function toggleDocument(documentName) {
+    setCredential(previous => ({
+      ...previous,
+      documents: previous.documents.includes(documentName)
+        ? previous.documents.filter(item => item !== documentName)
+        : [...previous.documents, documentName]
+    }));
+  }
+
   function submitAssessment(event) {
-    event.preventDefault()
+    event.preventDefault();
 
-    const score = assessmentQuestions.reduce(
-      (total, question) =>
-        total + (selectedAnswers[question.id] === question.answer ? 1 : 0),
-      0
-    )
+    const score = questions.filter(
+      (question, index) => answers[index] === question.answer
+    ).length;
 
-    const percentage = Math.round(
-      (score / assessmentQuestions.length) * 100
-    )
-
-    const level =
-      percentage >= 80 ? 'Advanced' :
-      percentage >= 50 ? 'Intermediate' : 'Beginner'
+    const percentage = Math.round((score / questions.length) * 100);
 
     const result = {
       score,
-      total: assessmentQuestions.length,
+      total: questions.length,
       percentage,
-      level,
+      level: percentage >= 80 ? "Advanced" : percentage >= 50 ? "Intermediate" : "Beginner",
       date: new Date().toLocaleDateString()
+    };
+
+    setAssessmentResult(result);
+    setNotice("Assessment completed. Your result has been saved.");
+  }
+
+  async function analyzeGithub(event) {
+    event.preventDefault();
+    setLoadingGithub(true);
+    setGithubError("");
+    setGithubData(null);
+    setGithubRepos([]);
+
+    try {
+      const response = await fetch(
+        `https://api.github.com/users/${encodeURIComponent(githubUsername)}`
+      );
+
+      if (!response.ok) throw new Error("GitHub user not found.");
+
+      const user = await response.json();
+
+      const reposResponse = await fetch(
+        `https://api.github.com/users/${encodeURIComponent(githubUsername)}/repos?per_page=100&sort=updated`
+      );
+
+      if (!reposResponse.ok) throw new Error("Could not load repositories.");
+
+      const repos = await reposResponse.json();
+
+      setGithubData(user);
+      setGithubRepos(repos);
+    } catch (error) {
+      setGithubError(error.message || "GitHub analysis failed.");
+    } finally {
+      setLoadingGithub(false);
     }
-
-    setAssessmentResult(result)
-    localStorage.setItem('assessmentResult', JSON.stringify(result))
   }
 
-  function resetAssessment() {
-    setSelectedAnswers({})
-    setAssessmentResult(null)
-    localStorage.removeItem('assessmentResult')
-  }
+  const languageCounts = githubRepos.reduce((counts, repo) => {
+    if (repo.language) {
+      counts[repo.language] = (counts[repo.language] || 0) + 1;
+    }
+    return counts;
+  }, {});
 
-  // Generate Passport
   function generatePassport() {
-    if (!profile.fullName.trim()) {
-      alert('Please complete your professional profile first.')
-      return
-    }
-
-    const passport = {
+    const data = {
       profile,
       skills,
       qualifications,
       projects,
       assessmentResult,
+      credentialMappings: credentials,
+      careerGoal,
       github: githubData
         ? {
-            username: githubData.username,
-            publicRepos: githubData.publicRepos,
-            languages: githubData.languages,
-            profileUrl: githubData.profileUrl
+            login: githubData.login,
+            publicRepos: githubData.public_repos
           }
         : null,
       createdAt: new Date().toLocaleDateString()
-    }
+    };
 
-    const encodedData = encodeURIComponent(JSON.stringify(passport))
     const link =
-      `${window.location.origin}${window.location.pathname}#passport=${encodedData}`
+      `${window.location.origin}${window.location.pathname}#passport=` +
+      encodeURIComponent(JSON.stringify(data));
 
-    setPassportLink(link)
+    setPassportLink(link);
+    setNotice("Digital Passport generated. Share the link carefully.");
   }
 
-  async function copyPassportLink() {
-    try {
-      await navigator.clipboard.writeText(passportLink)
-      alert('Passport link copied successfully!')
-    } catch {
-      window.prompt('Copy your passport link:', passportLink)
-    }
+  const sectionStyle = {
+    background: "white",
+    padding: "24px",
+    borderRadius: "12px",
+    marginBottom: "22px",
+    boxShadow: "0 2px 10px rgba(0,0,0,0.06)"
+  };
+
+  const inputStyle = {
+    display: "block",
+    width: "100%",
+    padding: "11px",
+    margin: "8px 0 15px",
+    border: "1px solid #ccd5e0",
+    borderRadius: "7px",
+    boxSizing: "border-box"
+  };
+
+  const buttonStyle = {
+    padding: "11px 18px",
+    background: "#1769aa",
+    color: "white",
+    border: "none",
+    borderRadius: "7px",
+    cursor: "pointer",
+    margin: "5px 5px 5px 0"
+  };
+
+  function removeItem(setter, list, index) {
+    setter(list.filter((_, i) => i !== index));
   }
 
-  // Shared Passport View
-  if (sharedPassport) {
-    return (
-      <div className="app">
-        <header className="header">
-          <h2>AI Skill Passport</h2>
-          <span>Your skills deserve an opportunity.</span>
-        </header>
-
-        <main className="content">
-          <section className="profile-section">
-            <h1>Digital Skills Passport</h1>
-            <h2>{sharedPassport.profile?.fullName}</h2>
-            <p><strong>Headline:</strong> {sharedPassport.profile?.headline}</p>
-            <p><strong>Country:</strong> {sharedPassport.profile?.country}</p>
-            <p><strong>Location:</strong> {sharedPassport.profile?.location}</p>
-            <p><strong>Experience:</strong> {sharedPassport.profile?.experience || 'Not provided'} years</p>
-            <h3>Biography</h3>
-            <p>{sharedPassport.profile?.bio || 'No biography provided.'}</p>
-
-            <h3>Skills</h3>
-            {sharedPassport.skills?.map((skill, index) => (
-              <p key={index}>{skill.name} — {skill.level}</p>
-            ))}
-
-            <h3>Qualifications</h3>
-            {sharedPassport.qualifications?.map((item, index) => (
-              <p key={index}>
-                {item.name} — {item.institution} — {item.year}
-              </p>
-            ))}
-
-            <h3>Projects and Evidence</h3>
-            {sharedPassport.projects?.map((project, index) => (
-              <div className="repository-item" key={index}>
-                <strong>{project.name}</strong>
-                <p>{project.description}</p>
-                {project.link && (
-                  <a href={project.link} target="_blank" rel="noreferrer">
-                    View Project
-                  </a>
-                )}
-              </div>
-            ))}
-
-            <h3>GitHub Evidence</h3>
-            {sharedPassport.github ? (
-              <>
-                <p>Username: {sharedPassport.github.username}</p>
-                <p>Public repositories: {sharedPassport.github.publicRepos}</p>
-                <a href={sharedPassport.github.profileUrl} target="_blank" rel="noreferrer">
-                  View GitHub Profile
-                </a>
-                {Object.entries(sharedPassport.github.languages || {}).map(
-                  ([language, count]) => (
-                    <p key={language}>{language}: {count} repositories</p>
-                  )
-                )}
-              </>
-            ) : <p>GitHub analysis has not been added.</p>}
-
-            <h3>Skills Assessment</h3>
-            {sharedPassport.assessmentResult ? (
-              <>
-                <h2>
-                  {sharedPassport.assessmentResult.score} / {sharedPassport.assessmentResult.total}
-                </h2>
-                <p>{sharedPassport.assessmentResult.percentage}% — {sharedPassport.assessmentResult.level}</p>
-                <p>Completed: {sharedPassport.assessmentResult.date}</p>
-              </>
-            ) : <p>No assessment result available.</p>}
-
-            <p>Passport created: {sharedPassport.createdAt}</p>
-            <button type="button" onClick={() => window.print()}>
-              Print / Save as PDF
-            </button>
-          </section>
-        </main>
-      </div>
-    )
-  }
-
-  // Main Dashboard
   return (
-    <div className="app">
-      <header className="header">
-        <h2>AI Skill Passport</h2>
-        <span>Your skills deserve an opportunity.</span>
+    <div style={{ background: "#f3f6fa", minHeight: "100vh", color: "#243447" }}>
+      <header style={{ background: "#123e68", color: "white", padding: "22px 5%" }}>
+        <h1>AI Skill Passport</h1>
+        <p>Your skills deserve an opportunity.</p>
       </header>
 
-      <main className="dashboard">
-        <aside className="sidebar">
-          <h3>Dashboard</h3>
-          <p>Overview</p>
-          <p>My Profile</p>
-          <p>My Qualifications</p>
-          <p>My Skills</p>
-          <p>My Projects</p>
-          <p>GitHub Analysis</p>
-          <p>Skills Assessment</p>
-          <p>Credential Mapping</p>
-          <p>Bridging Pathways</p>
-          <p>My Digital Passport</p>
-          <p>Settings</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", padding: "20px 4%" }}>
+        <aside style={{ background: "white", padding: "18px", borderRadius: "12px", minWidth: "190px", flex: "1 1 190px", alignSelf: "flex-start" }}>
+          <h3>My Passport</h3>
+          {[
+            ["Overview", "overview"],
+            ["My Profile", "profile"],
+            ["My Qualifications", "qualifications"],
+            ["My Skills", "skills"],
+            ["My Projects", "projects"],
+            ["GitHub Analysis", "github"],
+            ["Skills Assessment", "assessment"],
+            ["Credential Mapping", "credentials"],
+            ["Bridging Pathways", "pathways"],
+            ["AI Career Recommendations", "recommendations"],
+            ["My Digital Passport", "passport"],
+            ["Settings", "settings"]
+          ].map(([label, id]) => (
+            <a key={id} href={`#${id}`} style={{ display: "block", padding: "9px 4px", color: "#1769aa", textDecoration: "none" }}>
+              {label}
+            </a>
+          ))}
         </aside>
 
-        <section className="content">
-          <h1>Welcome to AI Skill Passport</h1>
-          <p>
-            Build your professional profile, demonstrate your skills,
-            and connect your talent to opportunities.
-          </p>
+        <main style={{ flex: "4 1 600px", minWidth: "280px" }}>
+          {notice && (
+            <div style={{ ...sectionStyle, background: "#e7f5ec", color: "#176b37" }}>
+              {notice}
+              <button style={{ ...buttonStyle, float: "right" }} onClick={() => setNotice("")}>Close</button>
+            </div>
+          )}
 
-          <div className="cards">
-            <div className="card">
-              <h3>My Skills</h3>
-              <p>Document your professional and technical skills.</p>
+          <section id="overview" style={sectionStyle}>
+            <h1>Welcome to AI Skill Passport</h1>
+            <p>Build your professional identity, showcase your skills and connect your experience to new opportunities.</p>
+            <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+              {[
+                ["Skills", skills.length],
+                ["Qualifications", qualifications.length],
+                ["Projects", projects.length],
+                ["Assessment", assessmentResult ? `${assessmentResult.percentage}%` : "Not taken"]
+              ].map(([label, value]) => (
+                <div key={label} style={{ background: "#edf4fb", padding: "18px", borderRadius: "9px", flex: "1 1 120px" }}>
+                  <strong>{label}</strong>
+                  <h2>{value}</h2>
+                </div>
+              ))}
             </div>
-            <div className="card">
-              <h3>My Qualifications</h3>
-              <p>Record your education and certificates.</p>
-            </div>
-            <div className="card">
-              <h3>My Projects</h3>
-              <p>Show real projects that demonstrate your abilities.</p>
-            </div>
-            <div className="card">
-              <h3>My Digital Passport</h3>
-              <p>Build a shareable record of your skills and evidence.</p>
-            </div>
-          </div>
+          </section>
 
-          {/* Professional Profile */}
-          <section className="profile-section">
+          <section id="profile" style={sectionStyle}>
             <h2>My Professional Profile</h2>
-            <p>Enter your professional information below.</p>
-
-            <form onSubmit={handleSubmit}>
-              <label>Full Name</label>
-              <input name="fullName" value={profile.fullName} onChange={handleProfileChange} required />
-
-              <label>Country of Origin</label>
-              <input name="country" value={profile.country} onChange={handleProfileChange} />
-
-              <label>Current Location</label>
-              <input name="location" value={profile.location} onChange={handleProfileChange} />
-
-              <label>Professional Headline</label>
-              <input name="headline" value={profile.headline} onChange={handleProfileChange} />
-
-              <label>Years of Experience</label>
-              <input type="number" min="0" name="experience" value={profile.experience} onChange={handleProfileChange} />
-
-              <label>Professional Biography</label>
-              <textarea name="bio" rows="5" value={profile.bio} onChange={handleProfileChange} />
-
-              <button type="submit">Save My Profile</button>
-              {saved && <p className="success-message">Your profile has been saved!</p>}
+            <form onSubmit={saveProfile}>
+              {[
+                ["fullName", "Full Name"],
+                ["country", "Country"],
+                ["location", "Location"],
+                ["headline", "Professional Headline"],
+                ["experience", "Years of Experience"]
+              ].map(([key, label]) => (
+                <label key={key}>
+                  {label}
+                  <input style={inputStyle} value={profile[key] || ""} onChange={e => setProfile({ ...profile, [key]: e.target.value })} />
+                </label>
+              ))}
+              <label>
+                Biography
+                <textarea style={inputStyle} rows="4" value={profile.bio || ""} onChange={e => setProfile({ ...profile, bio: e.target.value })} />
+              </label>
+              <button style={buttonStyle}>Save Profile</button>
             </form>
           </section>
 
-          {/* Skills */}
-          <section className="profile-section">
+          <section id="skills" style={sectionStyle}>
             <h2>My Skills</h2>
             <form onSubmit={addSkill}>
-              <label>Skill Name</label>
-              <input value={skillName} onChange={e => setSkillName(e.target.value)} required />
-
-              <label>Proficiency Level</label>
-              <select value={skillLevel} onChange={e => setSkillLevel(e.target.value)}>
-                <option>Beginner</option>
-                <option>Intermediate</option>
-                <option>Advanced</option>
-              </select>
-              <button type="submit">Add Skill</button>
+              <label>Skill Name<input style={inputStyle} value={skillName} onChange={e => setSkillName(e.target.value)} required /></label>
+              <label>Skill Level
+                <select style={inputStyle} value={skillLevel} onChange={e => setSkillLevel(e.target.value)}>
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+                </select>
+              </label>
+              <button style={buttonStyle}>Add Skill</button>
             </form>
-
-            <h3>My Added Skills</h3>
             {skills.map((skill, index) => (
-              <div className="repository-item" key={index}>
-                <p>{skill.name} — {skill.level}</p>
-                <button type="button" onClick={() => editSkill(index)}>Edit</button>
-                <button type="button" onClick={() => deleteSkill(index)}>Delete</button>
-              </div>
+              <p key={index}>
+                <strong>{skill.name}</strong> — {skill.level}
+                <button style={buttonStyle} onClick={() => removeItem(setSkills, skills, index)}>Delete</button>
+              </p>
             ))}
           </section>
 
-          {/* Qualifications */}
-          <section className="profile-section">
+          <section id="qualifications" style={sectionStyle}>
             <h2>My Qualifications</h2>
             <form onSubmit={addQualification}>
-              <label>Qualification Name</label>
-              <input value={qualificationName} onChange={e => setQualificationName(e.target.value)} required />
-
-              <label>Institution</label>
-              <input value={institution} onChange={e => setInstitution(e.target.value)} />
-
-              <label>Year Completed</label>
-              <input type="number" value={yearCompleted} onChange={e => setYearCompleted(e.target.value)} />
-
-              <button type="submit">Add Qualification</button>
+              <input style={inputStyle} placeholder="Qualification Name" value={qualification.name} onChange={e => setQualification({ ...qualification, name: e.target.value })} required />
+              <input style={inputStyle} placeholder="Institution" value={qualification.institution} onChange={e => setQualification({ ...qualification, institution: e.target.value })} />
+              <input style={inputStyle} placeholder="Year Completed" value={qualification.year} onChange={e => setQualification({ ...qualification, year: e.target.value })} />
+              <button style={buttonStyle}>Add Qualification</button>
             </form>
-
-            <h3>My Added Qualifications</h3>
             {qualifications.map((item, index) => (
-              <div className="repository-item" key={index}>
-                <p>{item.name} — {item.institution} — {item.year}</p>
-                <button type="button" onClick={() => editQualification(index)}>Edit</button>
-                <button type="button" onClick={() => deleteQualification(index)}>Delete</button>
-              </div>
+              <p key={index}>
+                <strong>{item.name}</strong> — {item.institution} — {item.year}
+                <button style={buttonStyle} onClick={() => removeItem(setQualifications, qualifications, index)}>Delete</button>
+              </p>
             ))}
           </section>
 
-          {/* Projects */}
-          <section className="profile-section">
+          <section id="projects" style={sectionStyle}>
             <h2>My Projects</h2>
             <form onSubmit={addProject}>
-              <label>Project Name</label>
-              <input value={projectName} onChange={e => setProjectName(e.target.value)} required />
-
-              <label>Project Description</label>
-              <textarea rows="4" value={projectDescription} onChange={e => setProjectDescription(e.target.value)} />
-
-              <label>Project Link</label>
-              <input type="url" value={projectLink} onChange={e => setProjectLink(e.target.value)} placeholder="https://github.com/username/project" />
-
-              <button type="submit">Add Project</button>
+              <input style={inputStyle} placeholder="Project Name" value={project.name} onChange={e => setProject({ ...project, name: e.target.value })} required />
+              <textarea style={inputStyle} placeholder="Project Description" value={project.description} onChange={e => setProject({ ...project, description: e.target.value })} />
+              <input style={inputStyle} placeholder="Project Link" value={project.link} onChange={e => setProject({ ...project, link: e.target.value })} />
+              <button style={buttonStyle}>Add Project</button>
             </form>
-
-            <h3>My Added Projects</h3>
-            {projects.map((project, index) => (
-              <div className="repository-item" key={index}>
-                <h4>{project.name}</h4>
-                <p>{project.description}</p>
-                {project.link && <a href={project.link} target="_blank" rel="noreferrer">View Project</a>}
+            {projects.map((item, index) => (
+              <div key={index}>
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+                {item.link && <a href={item.link} target="_blank" rel="noreferrer">View Project</a>}
                 <br />
-                <button type="button" onClick={() => editProject(index)}>Edit</button>
-                <button type="button" onClick={() => deleteProject(index)}>Delete</button>
+                <button style={buttonStyle} onClick={() => removeItem(setProjects, projects, index)}>Delete</button>
               </div>
             ))}
           </section>
 
-          {/* GitHub Analysis */}
-          <section className="profile-section">
+          <section id="github" style={sectionStyle}>
             <h2>GitHub Analysis</h2>
-            <p>Analyze your public GitHub repositories and programming languages.</p>
-
-            <form onSubmit={e => { e.preventDefault(); analyzeGitHub() }}>
-              <label>GitHub Username</label>
-              <input value={githubUsername} onChange={e => setGithubUsername(e.target.value)} />
-              <button type="submit" disabled={githubLoading}>
-                {githubLoading ? 'Analyzing...' : 'Analyze GitHub'}
-              </button>
+            <p>Connect your public GitHub profile to showcase your coding projects and repositories.</p>
+            <form onSubmit={analyzeGithub}>
+              <input style={inputStyle} placeholder="GitHub Username" value={githubUsername} onChange={e => setGithubUsername(e.target.value)} />
+              <button style={buttonStyle} disabled={loadingGithub}>{loadingGithub ? "Loading..." : "Analyze GitHub"}</button>
             </form>
-
-            {githubError && <p className="error-message">{githubError}</p>}
-
+            {githubError && <p style={{ color: "red" }}>{githubError}</p>}
             {githubData && (
               <div>
-                <div className="github-profile">
-                  <img src={githubData.avatar} alt="GitHub avatar" width="65" height="65" />
-                  <div>
-                    <strong>{githubData.name}</strong>
-                    <p>@{githubData.username}</p>
-                    <a href={githubData.profileUrl} target="_blank" rel="noreferrer">View GitHub Profile</a>
-                  </div>
-                </div>
-
-                <h3>Public Repositories: {githubData.publicRepos}</h3>
+                {githubData.avatar_url && <img src={githubData.avatar_url} alt="GitHub avatar" width="85" style={{ borderRadius: "50%" }} />}
+                <h3>{githubData.name || githubData.login}</h3>
+                <p>@{githubData.login}</p>
+                <a href={githubData.html_url} target="_blank" rel="noreferrer">View GitHub Profile</a>
+                <h3>Public Repositories: {githubData.public_repos}</h3>
                 <h3>Programming Languages</h3>
-                {Object.entries(githubData.languages).map(([language, count]) => (
-                  <p key={language}>{language}: {count} repositories</p>
-                ))}
-
+                {Object.entries(languageCounts).map(([language, count]) => <p key={language}>{language}: {count} repositories</p>)}
                 <h3>Repositories</h3>
-                {githubData.repositories.map(repo => (
-                  <div className="repository-item" key={repo.id}>
-                    <h4>{repo.name}</h4>
-                    <p>{repo.description || 'No description provided.'}</p>
-                    <p>Language: {repo.language || 'Not specified'}</p>
+                {githubRepos.map(repo => (
+                  <div key={repo.id}>
+                    <strong>{repo.name}</strong>
+                    <p>{repo.description || "No description provided."}</p>
+                    <p>Language: {repo.language || "Not specified"}</p>
                     <a href={repo.html_url} target="_blank" rel="noreferrer">Open Repository</a>
                   </div>
                 ))}
@@ -758,129 +557,188 @@ function App() {
             )}
           </section>
 
-          {/* Skills Assessment */}
-          <section className="profile-section">
+          <section id="assessment" style={sectionStyle}>
             <h2>Skills Assessment</h2>
-            <p>Answer these six questions to assess your Python, HTML and JavaScript knowledge.</p>
-
+            <p>Answer these questions to check your basic Python, HTML and JavaScript knowledge.</p>
             <form onSubmit={submitAssessment}>
-              {assessmentQuestions.map(question => (
-                <div className="repository-item" key={question.id}>
-                  <h3>{question.skill}</h3>
-                  <p><strong>{question.id}. {question.question}</strong></p>
+              {questions.map((question, index) => (
+                <div key={index} style={{ marginBottom: "20px" }}>
+                  <h3>{question.category}: {question.question}</h3>
                   {question.options.map(option => (
-                    <label key={option} style={{ display: 'block', marginBottom: '10px' }}>
+                    <label key={option} style={{ display: "block", padding: "5px" }}>
                       <input
                         type="radio"
-                        name={`question-${question.id}`}
-                        value={option}
-                        checked={selectedAnswers[question.id] === option}
-                        onChange={() => setSelectedAnswers(previous => ({
-                          ...previous,
-                          [question.id]: option
-                        }))}
-                        required
+                        name={`question-${index}`}
+                        checked={answers[index] === option}
+                        onChange={() => setAnswers({ ...answers, [index]: option })}
                       />
-                      {' '}{option}
+                      {" "}{option}
                     </label>
                   ))}
                 </div>
               ))}
-              <button type="submit">Submit Assessment</button>
+              <button style={buttonStyle}>Submit Assessment</button>
             </form>
-
             {assessmentResult && (
-              <div className="repository-item">
-                <h3>Your Assessment Result</h3>
-                <h2>{assessmentResult.score} / {assessmentResult.total}</h2>
-                <p>Score: {assessmentResult.percentage}%</p>
-                <p>Proficiency: {assessmentResult.level}</p>
-                <p>Completed: {assessmentResult.date}</p>
-                <button type="button" onClick={resetAssessment}>Take Assessment Again</button>
+              <div>
+                <h3>Your Latest Result</h3>
+                <h2>{assessmentResult.score}/{assessmentResult.total}</h2>
+                <p>Percentage: {assessmentResult.percentage}%</p>
+                <p>Quiz result level: {assessmentResult.level}</p>
+                <p>Date: {assessmentResult.date}</p>
+                <small>This short quiz is not proof of professional-level ability.</small>
               </div>
             )}
           </section>
 
-          {/* Digital Passport */}
-          <section className="profile-section">
-            <h2>My Digital Passport</h2>
-            <p>Build a shareable record of your skills and evidence.</p>
+          <section id="credentials" style={sectionStyle}>
+            <h2>Credential Mapping</h2>
+            <p>Record your qualifications and supporting documents for future recognition applications.</p>
+            <form onSubmit={addCredential}>
+              <input style={inputStyle} placeholder="Qualification Title" value={credential.name} onChange={e => setCredential({ ...credential, name: e.target.value })} required />
+              <input style={inputStyle} placeholder="Awarding Country" value={credential.country} onChange={e => setCredential({ ...credential, country: e.target.value })} />
+              <input style={inputStyle} placeholder="Institution" value={credential.institution} onChange={e => setCredential({ ...credential, institution: e.target.value })} />
+              <label>Qualification Level
+                <select style={inputStyle} value={credential.level} onChange={e => setCredential({ ...credential, level: e.target.value })}>
+                  {["High School", "Certificate", "Diploma", "Bachelor's Degree", "Master's Degree", "Doctorate", "Other"].map(level => <option key={level}>{level}</option>)}
+                </select>
+              </label>
+              <input style={inputStyle} placeholder="Year Completed" value={credential.year} onChange={e => setCredential({ ...credential, year: e.target.value })} />
+              <h4>Supporting Documents</h4>
+              {["Certificate", "Academic transcript", "National ID or passport", "Certified translation", "Other supporting evidence"].map(documentName => (
+                <label key={documentName} style={{ display: "block" }}>
+                  <input type="checkbox" checked={credential.documents.includes(documentName)} onChange={() => toggleDocument(documentName)} />
+                  {" "}{documentName}
+                </label>
+              ))}
+              <button style={buttonStyle}>Save Credential Record</button>
+            </form>
+            {credentials.map((item, index) => (
+              <div key={item.id || index}>
+                <h3>{item.name}</h3>
+                <p>Country: {item.country}</p>
+                <p>Institution: {item.institution}</p>
+                <p>Level: {item.level}</p>
+                <p>Year: {item.year}</p>
+                <p>Documents: {(item.documents || []).join(", ")}</p>
+                <p>Recognition status: Not officially verified</p>
+                <button style={buttonStyle} onClick={() => removeItem(setCredentials, credentials, index)}>Delete</button>
+              </div>
+            ))}
+            <p>These records are not officially verified or evaluated. Contact the relevant education authority for formal recognition.</p>
+          </section>
 
-            <div className="repository-item">
-              <h3>Passport Summary</h3>
-              <p><strong>Name:</strong> {profile.fullName}</p>
-              <p><strong>Professional Headline:</strong> {profile.headline}</p>
-              <p><strong>Country:</strong> {profile.country}</p>
-              <p><strong>Location:</strong> {profile.location}</p>
-              <p><strong>Skills:</strong> {skills.length}</p>
-              <p><strong>Qualifications:</strong> {qualifications.length}</p>
-              <p><strong>Projects:</strong> {projects.length}</p>
-              <p><strong>GitHub:</strong> {githubData?.username || githubUsername}</p>
-              <p>
-                <strong>Assessment:</strong>{' '}
-                {assessmentResult
-                  ? `${assessmentResult.percentage}% — ${assessmentResult.level}`
-                  : 'Not completed'}
-              </p>
-            </div>
+          <section id="pathways" style={sectionStyle}>
+            <h2>Bridging Pathways</h2>
+            <p>Compare your current skills with common skills required for selected career pathways.</p>
+            <label>Select Your Career Goal
+              <select style={inputStyle} value={careerGoal} onChange={e => setCareerGoal(e.target.value)}>
+                {Object.keys(pathways).map(goal => <option key={goal}>{goal}</option>)}
+              </select>
+            </label>
+            <h3>{careerGoal}</h3>
+            <p>Matching skills: {matchedSkills.length} of {selectedPathway.skills.length}</p>
+            <h4>Skills You Already Have</h4>
+            {matchedSkills.length ? matchedSkills.map(item => <p key={item}>✓ {item}</p>) : <p>No matching skills recorded yet.</p>}
+            <h4>Skills to Develop</h4>
+            {missingSkills.map(item => <p key={item}>• {item}</p>)}
+            <h4>Recommended Next Steps</h4>
+            {selectedPathway.recommendations.map(item => <p key={item}>• {item}</p>)}
+            <p>These are general learning suggestions, not a guarantee of employment or professional qualification.</p>
+          </section>
+
+          <section id="recommendations" style={sectionStyle}>
+            <h2>AI Career Recommendations</h2>
+            <p>Explore career options based on your recorded skills, qualifications and projects.</p>
+            <p><strong>How it works:</strong> This prototype compares your skills with common requirements for different careers and suggests areas to develop. It uses rules, not a live AI model.</p>
+            {Object.entries(pathways).map(([career, details]) => {
+              const matched = details.skills.filter(required =>
+                skills.some(skill => skill.name.toLowerCase() === required.toLowerCase())
+              );
+              const missing = details.skills.filter(item => !matched.includes(item));
+              const percentage = Math.round(matched.length / details.skills.length * 100);
+
+              return (
+                <div key={career} style={{ borderTop: "1px solid #ddd", padding: "15px 0" }}>
+                  <h3>{career}</h3>
+                  <h2>{percentage}% skill match</h2>
+                  <p>Your profile matches {matched.length} of {details.skills.length} common skills for this career.</p>
+                  <h4>Skills you already have</h4>
+                  {matched.length ? matched.map(item => <p key={item}>✓ {item}</p>) : <p>No matching skills recorded yet.</p>}
+                  <h4>Skills to develop</h4>
+                  {missing.map(item => <p key={item}>• {item}</p>)}
+                  <h4>Recommended learning activities</h4>
+                  {details.recommendations.map(item => <p key={item}>• {item}</p>)}
+                  <p>Qualifications recorded: {qualifications.length ? "Yes" : "Not yet added"}</p>
+                  <p>Projects recorded: {projects.length ? "Yes" : "Not yet added"}</p>
+                  <button style={buttonStyle} onClick={() => { setCareerGoal(career); setNotice(`${career} selected as your career goal.`); }}>
+                    Choose this career
+                  </button>
+                </div>
+              );
+            })}
+            <small>These are rule-based suggestions, not decisions made by a real AI model. They do not guarantee employment or professional qualification.</small>
+          </section>
+
+          <section id="passport" style={sectionStyle}>
+            <h2>My Digital Passport</h2>
+            <p>Create a shareable record of your profile, skills, qualifications, projects and evidence.</p>
+            <button style={buttonStyle} onClick={generatePassport}>Generate Digital Passport</button>
+            {passportLink && (
+              <div>
+                <p>Your shareable passport link:</p>
+                <textarea style={inputStyle} rows="4" readOnly value={passportLink} />
+                <button style={buttonStyle} onClick={() => navigator.clipboard.writeText(passportLink).then(() => setNotice("Passport link copied."))}>Copy Passport Link</button>
+              </div>
+            )}
+            <h3>Passport Summary</h3>
+            <p><strong>Name:</strong> {profile.fullName}</p>
+            <p><strong>Professional Headline:</strong> {profile.headline}</p>
+            <p><strong>Country:</strong> {profile.country}</p>
+            <p><strong>Location:</strong> {profile.location}</p>
+            <p><strong>Skills:</strong> {skills.length}</p>
+            <p><strong>Qualifications:</strong> {qualifications.length}</p>
+            <p><strong>Projects:</strong> {projects.length}</p>
+            <p><strong>Career Goal:</strong> {careerGoal}</p>
+            <p><strong>Assessment:</strong> {assessmentResult ? `${assessmentResult.percentage}%` : "Not taken"}</p>
 
             <h3>Skills Evidence</h3>
-            {skills.map((skill, index) => (
-              <p key={index}>{skill.name} — {skill.level}</p>
-            ))}
+            {skills.map((item, index) => <p key={index}>{item.name} — {item.level}</p>)}
 
             <h3>Qualifications</h3>
-            {qualifications.map((item, index) => (
-              <p key={index}>{item.name} — {item.institution} — {item.year}</p>
-            ))}
+            {qualifications.map((item, index) => <p key={index}>{item.name} — {item.institution} — {item.year}</p>)}
 
             <h3>Projects and Evidence</h3>
-            {projects.map((project, index) => (
-              <div className="repository-item" key={index}>
-                <strong>{project.name}</strong>
-                <p>{project.description}</p>
-                {project.link && (
-                  <a href={project.link} target="_blank" rel="noreferrer">View Project Evidence</a>
-                )}
+            {projects.map((item, index) => (
+              <div key={index}>
+                <strong>{item.name}</strong>
+                <p>{item.description}</p>
+                {item.link && <a href={item.link} target="_blank" rel="noreferrer">View Project Evidence</a>}
               </div>
             ))}
 
-            <h3>Skills Assessment</h3>
-            {assessmentResult ? (
-              <div className="repository-item">
-                <h2>{assessmentResult.score}/{assessmentResult.total}</h2>
-                <p>{assessmentResult.percentage}% — {assessmentResult.level}</p>
-                <p>Completed: {assessmentResult.date}</p>
-              </div>
-            ) : <p>No assessment result available.</p>}
-
-            <h3>GitHub Evidence</h3>
-            {githubData ? (
-              <div className="repository-item">
-                <p>Username: {githubData.username}</p>
-                <p>Public repositories: {githubData.publicRepos}</p>
-                <a href={githubData.profileUrl} target="_blank" rel="noreferrer">View GitHub Profile</a>
-              </div>
-            ) : <p>Run GitHub Analysis before generating your passport to include GitHub evidence.</p>}
-
-            <button type="button" onClick={generatePassport}>Generate Shareable Passport</button>
-
-            {passportLink && (
-              <div className="repository-item">
-                <h3>Your Passport Link Is Ready</h3>
-                <input type="text" value={passportLink} readOnly />
-                <button type="button" onClick={copyPassportLink}>Copy Passport Link</button>
-              </div>
-            )}
-
-            <button type="button" onClick={() => window.print()}>
-              Print / Save as PDF
-            </button>
+            <h3>Credential Mapping</h3>
+            {credentials.map((item, index) => (
+              <p key={index}>{item.name} — {item.institution} — {item.year} (Not officially verified)</p>
+            ))}
+            <h3>Career Pathway</h3>
+            <p>{careerGoal}: {matchedSkills.length} of {selectedPathway.skills.length} common skills matched.</p>
+            <p>Anyone with your shared link may be able to view the information included in it. Share it carefully. Your records are self-reported and are not independently verified.</p>
           </section>
-        </section>
-      </main>
+
+          <section id="settings" style={sectionStyle}>
+            <h2>Settings</h2>
+            <p>Your profile and records are saved in this browser using localStorage.</p>
+            <p>For privacy, avoid entering passwords, confidential documents or sensitive identification details.</p>
+          </section>
+
+          <footer style={{ textAlign: "center", padding: "20px" }}>
+            Powered by Netlify
+          </footer>
+        </main>
+      </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

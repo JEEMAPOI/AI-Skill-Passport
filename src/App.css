@@ -1,193 +1,414 @@
- 
+  
+/* =================================
+   AI SKILL PASSPORT - MAIN STYLES
+================================= */
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f4f7fb;
-  color: #263445;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: #243247;
+  line-height: 1.6;
 }
 
-.app {
-  min-height: 100vh;
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
+
+/* Header */
 
 .header {
-  background-color: #173b67;
+  background: #1d4ed8;
   color: white;
-  padding: 22px 30px;
+  padding: 20px 30px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .header h2 {
   margin: 0;
+  font-size: 25px;
 }
 
 .header span {
   font-size: 14px;
 }
 
+/* Dashboard layout */
+
 .dashboard {
-  display: flex;
-  min-height: calc(100vh - 70px);
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+  align-items: start;
 }
 
+/* Sidebar */
+
 .sidebar {
-  width: 240px;
-  flex-shrink: 0;
-  background-color: #ffffff;
-  padding: 25px 18px;
-  border-right: 1px solid #e0e6ef;
+  background: white;
+  padding: 25px 15px;
+  min-height: 100%;
+  border-right: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
 }
 
 .sidebar h3 {
-  color: #173b67;
-  margin-bottom: 25px;
+  color: #1d4ed8;
+  margin: 0 0 20px;
+  padding-left: 12px;
 }
 
+.sidebar a,
 .sidebar p {
-  padding: 12px;
-  margin: 5px 0;
-  border-radius: 6px;
+  display: block;
+  padding: 11px 12px;
+  margin: 4px 0;
+  color: #475569;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 7px;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.sidebar p:hover {
-  background-color: #eaf1fa;
-  color: #1764aa;
+.sidebar a:hover {
+  background: #e8f0fe;
+  color: #1d4ed8;
 }
+
+/* Main content */
 
 .content {
-  flex: 1;
   padding: 30px;
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
   min-width: 0;
 }
 
-.content h1 {
-  color: #173b67;
+.content > h1 {
+  color: #1e40af;
+  margin-top: 0;
+  font-size: 30px;
 }
+
+.content > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+/* Dashboard cards */
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 18px;
-  margin: 25px 0;
+  margin: 25px 0 35px;
 }
 
 .card {
-  background-color: white;
+  background: white;
   padding: 22px;
-  border-radius: 10px;
-  border: 1px solid #e0e6ef;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
 }
 
 .card h3 {
-  color: #1764aa;
-}
-
-.profile-section {
-  background-color: white;
-  padding: 25px;
-  margin-top: 25px;
-  border-radius: 10px;
-  border: 1px solid #e0e6ef;
-  max-width: 850px;
-}
-
-.profile-section h2 {
-  color: #173b67;
+  color: #1d4ed8;
   margin-top: 0;
 }
 
-.profile-section form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.card p {
+  color: #64748b;
+  font-size: 14px;
 }
 
-.profile-section label {
-  display: block;
-  text-align: left;
-  font-weight: bold;
-  margin-top: 12px;
+/* Sections */
+
+.profile-section {
+  background: white;
+  padding: 25px;
+  margin: 25px 0;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  scroll-margin-top: 20px;
 }
 
-.profile-section input,
-.profile-section textarea,
-.profile-section select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 15px;
-  font-family: Arial, sans-serif;
-}
-
-.profile-section input:focus,
-.profile-section textarea:focus,
-.profile-section select:focus {
-  outline: 2px solid #80b5ed;
-  border-color: #1764aa;
-}
-
-.profile-section button {
-  background-color: #1764aa;
-  color: white;
-  padding: 13px 20px;
-  border: none;
-  border-radius: 6px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 15px;
-}
-
-.profile-section button:hover {
-  background-color: #124b80;
+.profile-section h2 {
+  color: #1e40af;
+  margin-top: 0;
 }
 
 .profile-section h3 {
-  margin-top: 25px;
-  color: #173b67;
+  color: #334155;
 }
 
-.profile-section a {
-  color: #1764aa;
-  font-weight: bold;
+/* Forms */
+
+form {
+  width: 100%;
 }
+
+label {
+  display: block;
+  font-weight: 600;
+  margin: 15px 0 6px;
+  color: #334155;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #243247;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: auto;
+  margin-right: 7px;
+  accent-color: #2563eb;
+}
+
+/* Buttons */
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 8px 8px 8px 0;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Saved items */
+
+.repository-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 17px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.repository-item h3,
+.repository-item h4 {
+  color: #1e40af;
+  margin-top: 5px;
+}
+
+.repository-item p {
+  margin: 8px 0;
+}
+
+/* Links */
+
+a {
+  color: #2563eb;
+}
+
+.repository-item a {
+  font-weight: 600;
+}
+
+/* GitHub profile */
+
+.github-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.github-profile img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Messages */
 
 .success-message {
-  color: #16803c;
-  font-weight: bold;
+  color: #15803d;
+  font-weight: 600;
 }
 
-@media (max-width: 700px) {
-  .header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
+.error-message {
+  color: #dc2626;
+  font-weight: 600;
+}
 
+/* Shared Digital Passport */
+
+.app > .content {
+  max-width: 1000px;
+}
+
+.app > .content .profile-section {
+  margin-top: 30px;
+}
+
+/* Smooth navigation */
+
+html {
+  scroll-padding-top: 20px;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 850px) {
   .dashboard {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
   .sidebar {
-    width: 100%;
+    position: relative;
+    max-height: none;
+    min-height: auto;
     border-right: none;
-    border-bottom: 1px solid #e0e6ef;
+    border-bottom: 1px solid #e2e8f0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .sidebar h3 {
+    grid-column: 1 / -1;
   }
 
   .content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 550px) {
+  .header {
     padding: 18px;
   }
 
+  .header h2 {
+    font-size: 21px;
+  }
+
+  .sidebar {
+    grid-template-columns: 1fr 1fr;
+    padding: 15px 10px;
+  }
+
+  .sidebar a,
+  .sidebar p {
+    font-size: 12px;
+    padding: 9px;
+  }
+
+  .content {
+    padding: 12px;
+  }
+
+  .content > h1 {
+    font-size: 24px;
+  }
+
   .profile-section {
-    padding: 18px;
+    padding: 17px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .github-profile {
+    flex-wrap: wrap;
+  }
+}
+
+/* Print / Save Passport as PDF */
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .header {
+    background: white;
+    color: black;
+    box-shadow: none;
+  }
+
+  .sidebar,
+  button,
+  form {
+    display: none !important;
+  }
+
+  .dashboard {
+    display: block;
+  }
+
+  .content {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .profile-section,
+  .repository-item {
+    box-shadow: none;
+    break-inside: avoid;
   }
 }
