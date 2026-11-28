@@ -1074,9 +1074,12 @@ function App() {
       );
 
       return (
-        <main style={{ maxWidth: 900, margin: "30px auto", padding: 20 }}>
+        <main className="passport-print" style={{ maxWidth: 900, margin: "30px auto", padding: 20 }}>
           <h1>AI Skill Passport</h1>
           <p>Your skills deserve an opportunity.</p>
+          <button className="print-hidden" style={buttonStyle} onClick={() => window.print()}>
+            Download Passport as PDF
+          </button>
           <h2>{data.profile?.fullName}</h2>
           <p>{data.profile?.headline}</p>
           <p>{data.profile?.country} — {data.profile?.location}</p>
@@ -1132,6 +1135,7 @@ function App() {
       <aside style={{ width: 245, background: "#10233f", color: "white", padding: 18, flexShrink: 0 }}>
         <h2>AI Skill Passport</h2>
         <p>Your skills deserve an opportunity.</p>
+          
         <hr />
         <h3>My Passport</h3>
         {menu.map(([page, label]) => (

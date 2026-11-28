@@ -412,3 +412,35 @@ html {
     break-inside: avoid;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .passport-print,
+  .passport-print * {
+    visibility: visible;
+  }
+
+  .passport-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    color: black !important;
+    background: white !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+}
