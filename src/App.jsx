@@ -1,5 +1,6 @@
  
 import { useEffect, useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import "./App.css";
 
 const initialProfile = {
@@ -1080,6 +1081,10 @@ function App() {
           <button className="print-hidden" style={buttonStyle} onClick={() => window.print()}>
             Download Passport as PDF
           </button>
+          <div style={{ textAlign: "center", margin: "20px 0" }}>
+            <p>Scan to view this online passport</p>
+            <QRCodeSVG value={window.location.href} size={180} level="M" />
+          </div>
           <h2>{data.profile?.fullName}</h2>
           <p>{data.profile?.headline}</p>
           <p>{data.profile?.country} — {data.profile?.location}</p>
