@@ -195,40 +195,7 @@ function App() {
     documents: []
   });
 
-  // Restore records from an older shared passport link.
-  useEffect(() => {
-    const hash = window.location.hash;
 
-    if (!hash.startsWith("#passport=")) return;
-
-    try {
-      const data = JSON.parse(
-        decodeURIComponent(hash.slice("#passport=".length))
-      );
-
-      if (data.profile) setProfile(data.profile);
-      if (Array.isArray(data.skills)) setSkills(data.skills);
-      if (Array.isArray(data.qualifications))
-        setQualifications(data.qualifications);
-      if (Array.isArray(data.projects)) setProjects(data.projects);
-      if (data.assessmentResult)
-        setAssessmentResult(data.assessmentResult);
-      if (Array.isArray(data.credentialMappings))
-        setCredentialMappings(data.credentialMappings);
-      if (data.careerGoal) setCareerGoal(data.careerGoal);
-      if (data.github) setGithubData(data.github);
-
-      window.history.replaceState(
-        {},
-        "",
-        window.location.pathname
-      );
-
-      setNotice("Passport records restored successfully.");
-    } catch {
-      setNotice("Could not restore the shared passport.");
-    }
-  }, []);
 
   const changeProfile = (field, value) => {
     setProfile((old) => ({ ...old, [field]: value }));
